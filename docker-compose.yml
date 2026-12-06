@@ -1,0 +1,14 @@
+name: safecut
+
+services:
+  api:
+    build: ./backend
+    ports: ["14100:14100"]
+    environment:
+      SAFECUT_DB: /data/safecut.db
+    volumes:
+      - ./data:/data
+  web:
+    build: ./frontend
+    ports: ["9100:80"]
+    depends_on: [api]
