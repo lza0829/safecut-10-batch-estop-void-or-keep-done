@@ -85,6 +85,31 @@ def half_list():
     return m.list_half()
 
 
+@router.get("/批遇急停口")
+def batch_mode_get():
+    return m.get_batch_mode()
+
+
+@router.post("/批遇急停口")
+def batch_mode_set(body: dict = Body(...)):
+    return m.set_batch_mode(str(body.get("mode", "")))
+
+
+@router.post("/批令")
+def batch_issue(body: dict = Body(...)):
+    return m.issue_batch(str(body.get("name", "batch-estop-jia")), body.get("members", []))
+
+
+@router.get("/批令")
+def batch_list():
+    return m.list_batches()
+
+
+@router.post("/批令/{bid}/确认")
+def batch_confirm(bid: int):
+    return m.confirm_batch(bid)
+
+
 @router.post("/轨迹段")
 def seg_add(body: dict = Body(...)):
     return m.add_segment(str(body["name"]), str(body["axis_id"]), str(body["waypoints"]))

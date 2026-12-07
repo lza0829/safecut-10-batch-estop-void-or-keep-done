@@ -20,7 +20,31 @@ CREATE TABLE IF NOT EXISTS commands (
   target REAL,
   speed REAL,
   status TEXT NOT NULL,
-  note TEXT DEFAULT ''
+  note TEXT DEFAULT '',
+  batch_id INTEGER
+);
+CREATE TABLE IF NOT EXISTS batch_policy (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  mode TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS batches (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  status TEXT NOT NULL,
+  mode_at_estop TEXT DEFAULT '',
+  done_axes TEXT DEFAULT '',
+  pending_axes TEXT DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS batch_members (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  batch_id INTEGER NOT NULL,
+  axis_id TEXT NOT NULL,
+  pre_pos REAL NOT NULL,
+  target REAL NOT NULL,
+  mid_pos REAL,
+  status TEXT NOT NULL,
+  command_id INTEGER
 );
 CREATE TABLE IF NOT EXISTS segments (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -66,6 +90,10 @@ def connect() -> sqlite3.Connection:
     con = sqlite3.connect(DB_PATH)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    try:
+        con.execute("ALTER TABLE commands ADD COLUMN batch_id INTEGER")
+    except sqlite3.OperationalError:
+        pass  # 列已存在
     return con
 
 

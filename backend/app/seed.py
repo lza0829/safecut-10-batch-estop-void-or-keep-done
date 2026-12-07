@@ -19,6 +19,7 @@ def seed_if_empty() -> None:
             "INSERT INTO policy(id, soft_limit, speed_cap, estop_clears_queue, require_interlock) VALUES (1, 'clamp', 'cap', 1, 1)"
         )
         con.execute("INSERT INTO estop(id, engaged, reason) VALUES (1, 0, '')")
+        con.execute("INSERT INTO batch_policy(id, mode) VALUES (1, 'void_all')")
         con.executemany(
             "INSERT INTO interlocks(id, name, closed) VALUES (?,?,?)",
             [

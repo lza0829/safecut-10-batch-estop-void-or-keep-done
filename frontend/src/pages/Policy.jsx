@@ -21,7 +21,7 @@ export default function Policy() {
   return (
     <div className="page">
       <h2>限幅钉</h2>
-      <p className="sub">软限越界怎么处置、速度超帽听谁、急停是否清队、动前是否强制互锁合上。</p>
+      <p className="sub">软限越界怎么处置、速度超帽听谁、急停是否清队、动前是否强制互锁合上。急停清队只管单轴在途令；批遇急停听批令入口专口，此处不顶替。</p>
       <div className="panel">
         <div className="row">
           <label>软限</label>

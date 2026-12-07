@@ -8,6 +8,7 @@ import Segments from "./pages/Segments";
 import Estop from "./pages/Estop";
 import Interlocks from "./pages/Interlocks";
 import Half from "./pages/Half";
+import Batch from "./pages/Batch";
 import Recover from "./pages/Recover";
 import AxisState from "./pages/AxisState";
 import Events from "./pages/Events";
@@ -22,6 +23,7 @@ const links = [
   ["/estop", "急停柱"],
   ["/interlocks", "互锁环"],
   ["/half", "半截令"],
+  ["/batch", "批令入口"],
   ["/recover", "恢复钥"],
   ["/state", "轴态灯"],
   ["/events", "事记卷"],
@@ -55,6 +57,7 @@ export default function App() {
           <Route path="/estop" element={<Estop />} />
           <Route path="/interlocks" element={<Interlocks />} />
           <Route path="/half" element={<Half />} />
+          <Route path="/batch" element={<Batch />} />
           <Route path="/recover" element={<Recover />} />
           <Route path="/state" element={<AxisState />} />
           <Route path="/events" element={<Events />} />
